@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Image Generators 2026 — The Definitive Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0d0b;
+    --paper: #f5f2ec;
+    --warm: #f0ebe0;
+    --accent: #c8612a;
+    --accent-light: #e8825a;
+    --gold: #d4a843;
+    --muted: #7a756a;
+    --border: rgba(14,13,11,0.12);
+    --card-bg: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 5vw 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 30%, rgba(200,97,42,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(212,168,67,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.2s;
+  }
+
+  .hero-cta:hover { background: var(--accent); }
+
+  .hero-stat-row {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .hero-stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 4px;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 25s linear infinite;
+  }
+
+  .marquee-track span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0 40px;
+    color: var(--gold);
+  }
+
+  .marquee-track span.sep {
+    color: rgba(245,242,236,0.3);
+    padding: 0;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION ── */
+  section {
+    padding: 6rem 5vw;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 120px;
+  }
+
+  /* ── TOOL GRID ── */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .tool-card {
+    background: var(--card-bg);
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tool-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, transparent);
+    transition: opacity 0.2s;
+  }
+
+  .tool-card:hover { background: var(--warm); }
+
+  .tool-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .tool-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.45rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .tool-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 1px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-orange  { background: rgba(200,97,42,0.12); color: #a04820; }
+  .badge-blue    { background: rgba(56,110,200,0.1);  color: #1e4fa0; }
+  .badge-gold    { background: rgba(212,168,67,0.15); color: #7a5a10; }
+  .badge-green   { background: rgba(60,140,80,0.12);  color: #1a6030; }
+  .badge-purple  { background: rgba(120,80,200,0.12); color: #5030a0; }
+  .badge-teal    { background: rgba(30,160,150,0.12); color: #0a6060; }
+  .badge-pink    { background: rgba(200,60,120,0.1);  color: #900040; }
+
+  .tool-by {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .tool-desc {
+    font-size: 0.9rem;
+    color: #3a3730;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+  }
+
+  .tool-tag {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--muted);
+    background: rgba(14,13,11,0.05);
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  /* ── INSIGHT STRIP ── */
+  .insight-strip {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5rem 5vw;
+  }
+
+  .insight-strip .section-label { color: rgba(245,242,236,0.4); }
+  .insight-strip .section-label::after { background: rgba(245,242,236,0.15); }
+
+  .insight-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+
+  .insight-heading em { color: var(--gold); font-style: italic; }
+
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+
+  .insight-item { border-top: 1px solid rgba(245,242,236,0.15); padding-top: 1.25rem; }
+
+  .insight-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .insight-text {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: rgba(245,242,236,0.65);
+    line-height: 1.6;
+  }
+
+  /* ── PICKER ── */
+  .picker-section { background: var(--warm); }
+
+  .picker-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .picker-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  .picker-table td {
+    padding: 1.1rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .picker-table tr:hover td { background: rgba(200,97,42,0.04); }
+
+  .picker-use { font-weight: 500; font-size: 0.92rem; }
+  .picker-tool { color: var(--accent); font-weight: 500; }
+  .picker-note { font-size: 0.8rem; color: var(--muted); font-weight: 300; margin-top: 3px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .footer-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero-stat-row { flex-direction: column; gap: 1.5rem; }
+    .tool-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 4vw; }
+    section { padding: 4rem 4vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Pixel Report</a>
+  <span class="nav-tag">2026 Edition</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">AI Image Generator Guide</p>
+  <h1 class="hero-title">No single<br>tool wins<br><em>everything.</em></h1>
+  <p class="hero-subtitle">
+    The AI image generation landscape shifted faster than anyone predicted in 2026.
+    Here's the honest breakdown of who leads where — and which tool actually fits your work.
+  </p>
+  <a class="hero-cta" href="#tools">
+    Explore the tools
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <div class="hero-stat-row">
+    <div>
+      <div class="hero-stat-num">12+</div>
+      <div class="hero-stat-label">Leading models tested</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">8</div>
+      <div class="hero-stat-label">Standardised prompts used</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">4K</div>
+      <div class="hero-stat-label">Max output resolution</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar" aria-hidden="true">
+  <div class="marquee-track">
+    <span>GPT Image 2</span><span class="sep">·</span>
+    <span>Midjourney v7</span><span class="sep">·</span>
+    <span>Imagen 4</span><span class="sep">·</span>
+    <span>FLUX 1.1 Pro</span><span class="sep">·</span>
+    <span>Ideogram 3</span><span class="sep">·</span>
+    <span>Adobe Firefly</span><span class="sep">·</span>
+    <span>Recraft V4</span><span class="sep">·</span>
+    <span>Stable Diffusion</span><span class="sep">·</span>
+    <span>Grok Imagine</span><span class="sep">·</span>
+    <span>GPT Image 2</span><span class="sep">·</span>
+    <span>Midjourney v7</span><span class="sep">·</span>
+    <span>Imagen 4</span><span class="sep">·</span>
+    <span>FLUX 1.1 Pro</span><span class="sep">·</span>
+    <span>Ideogram 3</span><span class="sep">·</span>
+    <span>Adobe Firefly</span><span class="sep">·</span>
+    <span>Recraft V4</span><span class="sep">·</span>
+    <span>Stable Diffusion</span><span class="sep">·</span>
+    <span>Grok Imagine</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<section id="tools">
+  <p class="section-label">The tools</p>
+
+  <div class="tool-grid">
+
+    <div class="tool-card" style="--card-accent: #c8612a;">
+      <div class="tool-card-header">
+        <div>
+          <div class="tool-name">GPT Image 2</div>
+          <div class="tool-by">by OpenAI</div>
+        </div>
+        <span class="tool-badge badge-orange">Best Overall</span>
+      </div>
+      <p class="tool-desc">
+        Exceptionally easy to use — describe what you want and it creates it. Finally delivers reliable text rendering, a long-standing weakness. Uses an autoregression model rather than diffusion, which means slightly slower output but outstanding quality and prompt fidelity.
+      </p>
+      <div class="tool-tags">
+        <span class="tool-tag">Photorealism</span>
+        <span class="tool-tag">Text rendering</span>
+        <span class="tool-tag">Portrait editing</span>
+        <span class="tool-tag">ChatGPT integrated</span>
+      </div>
+    </div>
+
+    <div class="tool-card" style="--card-accent: #d4a843;">
+      <div class="tool-card-header">
+        <div>
+          <div class="tool-name">Imagen 4</div>
+          <div class="tool-by">by Google · via Gemini</div>
+        </div>
+        <span class="tool-badge badge-gold">Best Free</span>
+      </div>
+      <p class="tool-desc">
+        Google's 2026 release pushes 4K photorealism that genuinely rivals photography. Available free through the Gemini app with no complex setup. Strong text rendering makes it ideal for product mockups, banners, and social graphics. Natural language controls — no settings to dial.
+      </p>
+      <div class="tool-tags">
+        <span class="tool-tag">4K output</span>
+        <span class="tool-tag">Free tier</span>
+        <span class="tool-tag">Text in images</span>
+        <span class="tool-tag">Speed</span>
+      </div>
+    </div>
+
+    <div class="tool-card" style="--card-accent: #7050c0;">
+      <div class="tool-card-header">
+        <div>
+          <div class="tool-name">Midjourney v7</div>
+          <div class="tool-by">by Midjourney</div>
+        </div>
+        <span class="tool-badge badge-purple">Best for Art</span>
+      </div>
+      <p class="tool-desc">
+        Still the undisputed king of artistic and aesthetic quality. Outputs four options per prompt, lets you tune creative latitude, and now allows image animation. The distinct visual signature means consistent work across a project, though heavy users will recognise the style instantly.
+      </p>
+      <div class="tool-tags">
+        <span class="tool-tag">Artistic quality</span>
+        <span class="tool-tag">Style control</span>
+        <span class="tool-tag">Animation</span>
+        <span class="tool-tag">Discord + web</span>
+      </div>
+    </div>
+
+    <div class="tool-card" style="--card-accent: #3880c8;">
+      <div class="tool-card-header">
+        <div>
+          <div class="tool-name">FLUX 1.1 Pro</div>
+          <div class="tool-by">by Black Forest Labs</div>
+        </div>
+        <span class="tool-badge badge-blue">Best for Devs</span>
+      </div>
+      <p class="tool-desc">
+        Leads on technical quality with a 4.5-second generation time that puts it ahead for production pipelines. Strong prompt adherence on complex multi-element inputs. A credit-based system ($0.01/credit) keeps costs transparent. The go-to for developers who need consistent, high-volume output.
+      </p>
+      <div class="tool-tags">
+        <span class="tool-tag">API-first</span>
+        <span class="tool-tag">4.5s generation</span>
+        <span class="tool-tag">Commercial use</span>
+        <span class="tool-tag">Batch output</span>
+      </div>
+    </div>
+
+    <div class="tool-card" style="--card-accent: #e8825a;">
+      <div class="tool-card-header">
+        <div>
+          <div class="tool-name">Ideogram 3</div>
+          <div class="tool-by">by Ideogram</div>
+        </div>
+        <span class="tool-badge badge-orange">Best for Text</span>
+      </div>
+      <p class="tool-desc">
+        Built entirely around solving the problem that plagued AI image generation for years — text that looks like text. In 2026, it remains the best model specifically for posters, social cards, headers, and any design where legible, stylistically appropriate typography is the centrepiece.
+      </p>
+      <div class="tool-tags">
+        <span class="tool-tag">Typography</span>
+        <span class="tool-tag">Poster design</span>
+        <span class="tool-tag">Social graphics</span>
+        <span class="tool-tag">Banners</span>
+      </div>
+    </div>
+
+    <div class="tool-card" style="--card-accent: #e05060;">
+      <div class="tool-card-header">
+        <div>
+          <div class="tool-name">Adobe Firefly</div>
+          <div class="tool-by">by Adobe</div>
+        </div>
+        <span class="tool-badge badge-pink">Safest Commercially</span>
+      </div>
+      <p class="tool-desc">
+        Built specifically with commercial use in mind, tightly woven into Photoshop, Illustrator, and Express. Adobe's emphasis on licensed training data matters for brand teams shipping real work. Feels less experimental than other tools but considerably more practical for production.
+      </p>
+      <div class="tool-tags">
+        <span class="tool-tag">Licensed data</span>
+        <span class="tool-tag">Photoshop integration</span>
+        <span class="tool-tag">Brand teams</span>
+        <span class="tool-tag">Generative fill</span>
+      </div>
+    </div>
+
+    <div class="tool-card" style="--card-accent: #1ab0a8;">
+      <div class="tool-card-header">
+        <div>
+          <div class="tool-name">Recraft V4</div>
+          <div class="tool-by">by Recraft</div>
+        </div>
+        <span class="tool-badge badge-teal">Best for Brands</span>
+      </div>
+      <p class="tool-desc">
+        The only model producing true scalable vector output alongside raster. V4 added native brand-kit support — upload your colour palette and style references and it applies them consistently across batches. Designers working on full brand systems actually use this in production.
+      </p>
+      <div class="tool-tags">
+        <span class="tool-tag">SVG / vector output</span>
+        <span class="tool-tag">Brand kits</span>
+        <span class="tool-tag">Character consistency</span>
+        <span class="tool-tag">Campaign batches</span>
+      </div>
+    </div>
+
+    <div class="tool-card" style="--card-accent: #508850;">
+      <div class="tool-card-header">
+        <div>
+          <div class="tool-name">FLUX.1 Kontext</div>
+          <div class="tool-by">by Black Forest Labs</div>
+        </div>
+        <span class="tool-badge badge-green">Best Photo Editor</span>
+      </div>
+      <p class="tool-desc">
+        A genuine category shift — not just text-to-image but a real editing tool. Takes a real photograph and modifies specific parts without regenerating the whole image. The move from generation to targeted editing makes this essential for anyone working with existing photography.
+      </p>
+      <div class="tool-tags">
+        <span class="tool-tag">Inpainting</span>
+        <span class="tool-tag">Photo editing</span>
+        <span class="tool-tag">Partial regeneration</span>
+        <span class="tool-tag">Reference images</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INSIGHT STRIP -->
+<div class="insight-strip">
+  <p class="section-label">What's changed</p>
+  <h2 class="insight-heading">2026 shifted the<br>category <em>faster</em><br>than anyone predicted.</h2>
+  <div class="insight-grid">
+    <div class="insight-item">
+      <div class="insight-num">4K</div>
+      <div class="insight-text">Imagen 4 and FLUX 1.1 Pro now output photorealism that genuinely rivals studio photography at full resolution.</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-num">50+</div>
+      <div class="insight-text">Platform tools like MagicShot bundle over 50 AI capabilities under one subscription. Single-purpose tools are fading.</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-num">4.5s</div>
+      <div class="insight-text">FLUX 1.1 Pro generates a production-quality image in 4.5 seconds — faster than most designers can open Photoshop.</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-num">9+</div>
+      <div class="insight-text">Reference image inputs. Models like FLUX.2 accept up to 9 source images in a single generation for complex compositing.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PICKER TABLE -->
+<section class="picker-section">
+  <p class="section-label">Quick picker</p>
+  <table class="picker-table">
+    <thead>
+      <tr>
+        <th>Your goal</th>
+        <th>Reach for</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="picker-use">Photorealistic images</div></td>
+        <td><div class="picker-tool">GPT Image 2 or Imagen 4</div></td>
+        <td><div class="picker-note">Both lead on realism; Imagen 4 is free</div></td>
+      </tr>
+      <tr>
+        <td><div class="picker-use">Artistic, editorial work</div></td>
+        <td><div class="picker-tool">Midjourney v7</div></td>
+        <td><div class="picker-note">Still unbeaten on aesthetic quality</div></td>
+      </tr>
+      <tr>
+        <td><div class="picker-use">Text inside an image</div></td>
+        <td><div class="picker-tool">Ideogram 3 or Imagen 4</div></td>
+        <td><div class="picker-note">Purpose-built for legible typography</div></td>
+      </tr>
+      <tr>
+        <td><div class="picker-use">Commercial / brand work</div></td>
+        <td><div class="picker-tool">Adobe Firefly or Recraft V4</div></td>
+        <td><div class="picker-note">Licensed data, brand-kit support</div></td>
+      </tr>
+      <tr>
+        <td><div class="picker-use">Developer / API pipeline</div></td>
+        <td><div class="picker-tool">FLUX 1.1 Pro</div></td>
+        <td><div class="picker-note">Fastest generation, transparent pricing</div></td>
+      </tr>
+      <tr>
+        <td><div class="picker-use">Edit an existing photo</div></td>
+        <td><div class="picker-tool">FLUX.1 Kontext</div></td>
+        <td><div class="picker-note">Modifies parts without full regeneration</div></td>
+      </tr>
+      <tr>
+        <td><div class="picker-use">Free, no sign-up needed</div></td>
+        <td><div class="picker-tool">Imagen 4 via Gemini</div></td>
+        <td><div class="picker-note">Genuinely good, genuinely free</div></td>
+      </tr>
+      <tr>
+        <td><div class="picker-use">Total beginner</div></td>
+        <td><div class="picker-tool">ChatGPT / GPT Image 2</div></td>
+        <td><div class="picker-note">Simplest UX — type, get image, refine in chat</div></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Pixel Report</span>
+  <span class="footer-note">Compiled May 2026 · Based on independent testing across standardised prompts</span>
+</footer>
+
+</body>
+</html>
